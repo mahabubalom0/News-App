@@ -1,0 +1,1 @@
+/Users/macbook/Documents/us_batch3/news_app/build/app/intermediates/cxx/Debug/6l733p2u/obj/arm64-v8a
