@@ -20,38 +20,40 @@ class NewsDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text("${newsModel.title}"),
       ),
-      body: Container(
-        padding: EdgeInsets.all(Dimensions.paddingSizeDefault),
-        child: Column(
-          children: [
-            ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: CustomNetworkImage(image: newsModel.urlToImage.toString())),
-            SizedBox(height: 12,),
-            Text("${newsModel.title}",style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),),
-            SizedBox(height: 12,),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("${newsModel.source!.name}"),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Text("${rimonna.format(newsModel.publishedAt!)}",style: robotoMedium.copyWith(color: AppColors.primary),),
-                )
-              ],
-            ),
-            InkWell(
-                onTap: (){
-                  _launchInWebView(Uri.parse(newsModel.url!));
-                },
-                child: Text("${newsModel.url}")),
-            SizedBox(height: 20,),
-            InkWell(
-                onTap: (){
-                  _makePhoneCall("423423423");
-                },
-                child: Text("${newsModel.description}"))
-          ],
+      body: SingleChildScrollView(
+        child: Container(
+          padding: EdgeInsets.all(Dimensions.paddingSizeDefault),
+          child: Column(
+            children: [
+              ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: CustomNetworkImage(image: newsModel.urlToImage.toString())),
+              SizedBox(height: 12,),
+              Text("${newsModel.title}",style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),),
+              SizedBox(height: 12,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("${newsModel.source!.name}"),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Text("${rimonna.format(newsModel.publishedAt!)}",style: robotoMedium.copyWith(color: AppColors.primary),),
+                  )
+                ],
+              ),
+              InkWell(
+                  onTap: (){
+                    _launchInWebView(Uri.parse(newsModel.url!));
+                  },
+                  child: Text("${newsModel.url}")),
+              SizedBox(height: 20,),
+              InkWell(
+                  onTap: (){
+                    _makePhoneCall("423423423");
+                  },
+                  child: Text("${newsModel.description}"))
+            ],
+          ),
         ),
       ),
     );

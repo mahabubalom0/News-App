@@ -9,7 +9,8 @@ class AuthRepository {
   AuthRepository({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> login(Map<String, dynamic> data) async {
-    return apiClient.postData(AppConstants.loginUri, data);
+    return apiClient.
+    postData(AppConstants.loginUri, data);
   }
 
   Future<Response> register(Map<String, dynamic> data) async {
